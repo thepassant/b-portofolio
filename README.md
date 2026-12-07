@@ -173,7 +173,6 @@ To try the form locally, copy `.dev.vars.example` to `.dev.vars`, fill in your v
 - [ ] Add my email and CV to `PortfolioData.ts`
 - [ ] Add screenshots or diagrams for the featured projects, and link each project to its own repo
 - [ ] Write up the job-search agent case study and link it
-- [ ] Set the real production domain in `environments/.env`
 - [ ] Add the Resend secrets to the Worker after the first deploy
 
 ## Credits
