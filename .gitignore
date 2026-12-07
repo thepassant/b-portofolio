@@ -1,0 +1,28 @@
+# dependencies
+/node_modules
+/dist
+/coverage
+.nyc_output
+
+#docs
+/docs
+
+#idea folder which is the IDE setting files
+.idea
+.vscode
+debug.log
+
+# misc
+.DS_Store
+
+# analyze webpack output json file
+stats.json
+
+#npmrc because i'm storing my font awesome token inside it
+.npmrc
+
+# Cloudflare Wrangler local state and local secrets
+.wrangler
+.dev.vars
+.dev.vars.*
+!.dev.vars.example

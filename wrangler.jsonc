@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "b-portofolio",
+  // handles POST /api/contact; every other request is served from the static build in dist/
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // unknown paths such as /projects get index.html, and React Router shows the right page
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // Resend's shared test sender; it can only deliver to the email on your Resend account.
+    // Once you verify your own domain in Resend, change it to e.g. "Portfolio <hello@yourdomain.com>"
+    "CONTACT_FROM_EMAIL": "Portfolio contact form <onboarding@resend.dev>"
+  },
+  // CONTACT_TO_EMAIL and RESEND_API_KEY are secrets: set them with `wrangler secret put`
+  // (or in the dashboard), never here
+  "observability": {
+    "enabled": true
+  }
+}

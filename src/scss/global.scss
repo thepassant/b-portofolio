@@ -1,0 +1,20 @@
+@use 'generic';
+@use 'components';
+@use 'pages';
+
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1164px;
+  margin-right: auto;
+  margin-left: auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+@media (max-width: 512px) {
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

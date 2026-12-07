@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a1030" />
+    <meta name="author" content="Bassant Ahmed" />
+    <!--fonts: Fredoka (display) & Nunito (body), cached by the service worker-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!--loaded without blocking the first paint; the system fallbacks in the CSS cover the gap-->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap"
+      />
+    </noscript>
+    <!--Google / Search Engine Tags-->
+    <meta name="robots" content="index,follow" />
+    <meta itemprop="name" content="<%= htmlWebpackPlugin.options.title %>" />
+    <meta itemprop="description" content="<%= htmlWebpackPlugin.options.meta.description %>" />
+    <meta
+      itemprop="image"
+      content="<%= process.env.NODE_ENV === 'production' ? process.env.PRODUCTION_DOMAIN : htmlWebpackPlugin.options.meta.url %><%= require('./assets/images/metaImage.jpg') %>"
+    />
+    <!--facebook meta tags-->
+    <meta property="og:site_name" content="<%= htmlWebpackPlugin.options.meta.siteName %>" />
+    <meta property="og:type" content="profile" />
+    <meta
+      property="og:url"
+      content="<%= process.env.NODE_ENV === 'production' ? process.env.PRODUCTION_DOMAIN : htmlWebpackPlugin.options.meta.url %>"
+    />
+    <meta property="og:title" content="<%= htmlWebpackPlugin.options.title %>" />
+    <meta property="og:description" content="<%= htmlWebpackPlugin.options.meta.description %>" />
+    <meta
+      property="og:image"
+      content="<%= process.env.NODE_ENV === 'production' ? process.env.PRODUCTION_DOMAIN : htmlWebpackPlugin.options.meta.url %><%= require('./assets/images/metaImage.jpg') %>"
+    />
+    <!--twitter meta tags-->
+    <meta name="twitter:title" content="<%= htmlWebpackPlugin.options.title %>" />
+    <meta name="twitter:description" content="<%= htmlWebpackPlugin.options.meta.description %>" />
+    <meta
+      name="twitter:image"
+      content="<%= process.env.NODE_ENV === 'production' ? process.env.PRODUCTION_DOMAIN : htmlWebpackPlugin.options.meta.url %><%= require('./assets/images/metaImage.jpg') %>"
+    />
+    <meta
+      name="twitter:url"
+      content="<%= process.env.NODE_ENV === 'production' ? process.env.PRODUCTION_DOMAIN : htmlWebpackPlugin.options.meta.url %>"
+    />
+    <!--site meta tags-->
+    <link
+      rel="icon"
+      type="image/png"
+      href="<%= require('./assets/images/favicon.png') %>"
+    />
+    <title><%= htmlWebpackPlugin.options.title %></title>
+    <%if (process.env.NODE_ENV === 'production') { %>
+    <meta name="url" content="<%= process.env.PRODUCTION_DOMAIN %>" />
+    <% } %>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to view Bassant Ahmed's portfolio</noscript>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+# Copy this file to .dev.vars (which git ignores) to try the contact form with `pnpm preview`.
+# In production, set these as secrets: `npx wrangler secret put RESEND_API_KEY` and
+# `npx wrangler secret put CONTACT_TO_EMAIL`, or in the Cloudflare dashboard.
+RESEND_API_KEY=re_your_api_key
+CONTACT_TO_EMAIL=you@example.com
