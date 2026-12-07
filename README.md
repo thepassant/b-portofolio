@@ -117,9 +117,9 @@ The service worker only runs in production builds. To try it locally, run `pnpm 
 
 ## Deploying to Cloudflare
 
-The site runs as one Cloudflare Worker. `wrangler.jsonc` tells Cloudflare to serve the built files in `dist/` and to run `worker/index.ts` only for `/api/*` requests.
+The site runs as one Cloudflare Worker. `wrangler.jsonc` tells Cloudflare to serve the built files in `dist/`, and runs `worker/index.ts` for page requests and `/api/*`. The JS, CSS, images, service worker and manifest skip the Worker and are served directly.
 
-**Routing:** `not_found_handling: "single-page-application"` returns `index.html` for any path that isn't a file, so refreshing or sharing a link like `/projects` works, and unknown URLs show the app's "You wandered off the path" page. New routes need no extra configuration.
+**Routing:** `not_found_handling: "single-page-application"` returns `index.html` for any path that isn't a file, so refreshing or sharing a link like `/projects` works. The Worker keeps a list of the app's routes (imported from `src/routing/routingConstants/AppUrls.ts`). Any other page still loads the app, which shows its "You wandered off the path" page, but with a **404** status, so search engines don't index made-up URLs. When you add a new route, add it to `PAGE_ROUTES` in `worker/index.ts` too.
 
 **Headers:** `cloudflare/_headers` is copied into `dist/` on every build. It turns off caching for the service worker, caches the hashed JS and CSS files for a year, and adds a few security headers.
 

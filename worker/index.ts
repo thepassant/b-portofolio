@@ -2,9 +2,22 @@
  * Cloudflare Worker for the portfolio.
  *
  * Static files (the React build in dist/) are served by Cloudflare's asset handling, configured in
- * wrangler.jsonc. This script only runs for /api/* and handles the contact form: it validates the
- * message and emails it to the site owner through Resend (https://resend.com).
+ * wrangler.jsonc. This script runs for page requests and /api/*:
+ * - POST /api/contact validates a contact form message and emails it to the site owner through
+ *   Resend (https://resend.com)
+ * - pages the app doesn't have still get the app (which shows its "wandered off the path" page),
+ *   but with a 404 status, so search engines don't index them
  */
+
+import {
+  getAboutPageUrl,
+  getCommunityPageUrl,
+  getContactPageUrl,
+  getExperiencePageUrl,
+  getHomePageUrl,
+  getProjectsPageUrl,
+  getSkillsPageUrl,
+} from '../src/routing/routingConstants/AppUrls';
 
 interface Env {
   ASSETS: Fetcher;
@@ -19,6 +32,21 @@ interface ContactMessage {
   topic: string;
   message: string;
 }
+
+// the routes in src/App.tsx; any other page is a 404
+const PAGE_ROUTES = new Set([
+  getHomePageUrl(),
+  getAboutPageUrl(),
+  getSkillsPageUrl(),
+  getProjectsPageUrl(),
+  getExperiencePageUrl(),
+  getCommunityPageUrl(),
+  getContactPageUrl(),
+]);
+
+// React Router treats /about/ like /about
+const normalisePath = (pathname: string) =>
+  pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
 
 // must match the options of the topic select in src/pages/contactPage/ContactPage.tsx
 const TOPICS = ['A job opportunity', 'A speaking invite', 'A collaboration', 'Just saying hi'];
@@ -133,6 +161,21 @@ export default {
     if (pathname.startsWith('/api/')) {
       return json({ error: 'Not found' }, 404);
     }
-    return env.ASSETS.fetch(request);
+
+    const response = await env.ASSETS.fetch(request);
+    if (PAGE_ROUTES.has(normalisePath(pathname))) {
+      return response;
+    }
+
+    // for a path that isn't a file, the asset handler answers with index.html (the app); keep the
+    // page, which shows the app's not-found screen, but say "404" so it isn't treated as real
+    const isAppFallback =
+      response.status === 200 && response.headers.get('Content-Type')?.includes('text/html');
+    if (!isAppFallback) {
+      return response;
+    }
+    const headers = new Headers(response.headers);
+    headers.set('Cache-Control', 'no-store');
+    return new Response(response.body, { status: 404, statusText: 'Not Found', headers });
   },
 } satisfies ExportedHandler<Env>;
